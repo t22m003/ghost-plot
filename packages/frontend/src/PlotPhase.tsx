@@ -24,6 +24,7 @@ export function PlotPhase({ socket, room, showdownPaths, showdownData, onAnimati
     const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
     const [paths, setPaths] = useState<Record<string, Point[]>>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
+    console.log('DEBUG: PlotPhase GRID_SIZE =', GRID_SIZE);
 
     // Animation state
     const [animStep, setAnimStep] = useState(0);
@@ -283,8 +284,8 @@ export function PlotPhase({ socket, room, showdownPaths, showdownData, onAnimati
 
         if (!pos) return { display: 'none' };
         return {
-            left: pos.x * 42,
-            top: pos.y * 42,
+            left: pos.x * 42 + 2,
+            top: pos.y * 42 + 2,
             width: 40,
             height: 40,
             opacity,

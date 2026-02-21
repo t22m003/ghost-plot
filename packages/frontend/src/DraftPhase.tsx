@@ -18,6 +18,7 @@ export function DraftPhase({ socket, room, lang }: { socket: Socket, room: Room,
     const [placements, setPlacements] = useState<Record<string, { unitId: string, x: number, y: number }>>({});
     const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    console.log('DEBUG: DraftPhase GRID_SIZE =', GRID_SIZE);
 
     // Returns how many times a given unitId has been placed in the current draft
     const getPlacedCount = (unitId: string) => {

@@ -260,7 +260,7 @@ io.on('connection', (socket: Socket) => {
         // Decrement usages and prepare final board positions
         for (const iid of instanceIds) {
             const posData = placements[iid];
-            if (!validYRanges.includes(posData.y) || posData.x < 0 || posData.x > 6) {
+            if (!validYRanges.includes(posData.y) || posData.x < 0 || posData.x >= GRID_SIZE) {
                 console.log(`[submit_draft] error: invalid placement at ${posData.x}, ${posData.y}. validYRanges: ${validYRanges}`);
                 socket.emit('error', 'Invalid placement');
                 return;
@@ -428,7 +428,7 @@ io.on('connection', (socket: Socket) => {
 
             io.to(roomId).emit('battle_resolved', { logs });
 
-            if (!p1Alive || !p2Alive || room.turn >= 10) {
+            if (!p1Alive || !p2Alive || room.turn >= GRID_SIZE) {
                 let winnerIndex = -1;
                 if (p1Alive && !p2Alive) winnerIndex = 0;
                 else if (!p1Alive && p2Alive) winnerIndex = 1;
